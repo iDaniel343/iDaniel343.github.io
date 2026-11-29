@@ -1,9 +1,11 @@
-# Portafolio de Daniel Jauregui
+# Portafolios de Daniel Jauregui
 
-Sitio en GitHub Pages: https://idaniel343.github.io
+Sitio: https://idaniel343.github.io
 
-- `index.html`: diseño y funcionamiento del sitio (estilo Motor Pool, Anton + Montserrat).
-- `data.js`: todo el contenido. Para agregar un trabajo, copia un bloque `{ ... }` dentro del grupo que quieras y cambia sus datos.
-- `img/logo.png` (opcional): tu código de barras en blanco; aparece al pie de cada página.
+- `index.html`: página principal con una tarjeta por portafolio.
+- `modelado/`: modelado 3D.
+- `personajes/`: diseño de personaje.
+- `vfx/`: simulación y VFX.
+- `edicion/`: edición de video.
 
-Colores por sección: Animación `#38b6ff`, Modelado y rigging `#8bbe44`, Diseño de personaje `#ffbd59`, Simulación y FX `#ffcc00`, Edición de video `#ff3131`.
+Cada portafolio tiene su propia carpeta con su `index.html` y su carpeta `img`.

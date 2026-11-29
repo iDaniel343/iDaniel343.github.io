@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Daniel Jauregui</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent-gray-light: #adb5bd;
+            --accent-gray: #6c757d;
+            --accent-gray-dark: #495057;
+            --metric-views: #4ea8de;
+            --metric-likes: #ff4d6d;
+            --metric-favs: #ffb703;
+            
+            /* Paleta normalizada en brillo */
+            --cat-metrics: #ffb703; /* Amarillo Oro */
+            --cat-tech: #ff3344;    /* Rojo Vibrante */
+            --cat-promo: #33b5ff;   /* Celeste Claro */
+            
+            /* Tonos secundarios específicos */
+            --cat-analysis: #38b000; /* Verde Técnico */
+            --cat-film: #ff007f;     /* Rosa Intenso / Magenta */
+            --cat-story: #f77f00;    /* Naranja */
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .fw-bold {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        .tracking-wide {
+            letter-spacing: 3px;
+        }
+        .category-title {
+            position: relative;
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        
+        /* Contenedores traslúcidos para separar categorías */
+        .category-wrapper {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-left: 4px solid var(--accent-gray);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .portfolio-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 0.75rem;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            overflow: hidden;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+        .thumbnail-container {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            background: #1c1f23;
+            overflow: hidden;
+        }
+        .video-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .metric-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .metric-btn {
+            font-size: 0.68rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.03);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            pointer-events: none;
+            font-weight: 500;
+        }
+        .btn-views { color: var(--metric-views); border: 1px solid rgba(78, 168, 222, 0.15); }
+        .btn-likes { color: var(--metric-likes); border: 1px solid rgba(255, 77, 109, 0.15); }
+        .btn-favs { color: var(--metric-favs); border: 1px solid rgba(255, 183, 3, 0.15); }
+        
+        /* Estilos de las etiquetas de los tops en la base */
+        .highlight-tag {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.68rem;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #000000;
+            padding: 4px 10px;
+            border-radius: 0 4px 0 0;
+        }
+        .tag-metrics {
+            background: var(--cat-metrics);
+            color: #000000;
+        }
+        .tag-tech {
+            background: var(--cat-tech);
+            color: #ffffff;
+        }
+        
+        .video-title-primary {
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .video-title-secondary {
+            font-size: 0.82rem;
+            color: var(--accent-gray-light);
+            font-weight: 400;
+            line-height: 1.3;
+        }
+        
+        .btn-action-master {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+        }
+        
+        @media (min-width: 992px) {
+            .row-cols-lg-4 > * {
+                flex: 0 0 25%;
+                max-width: 25%;
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark text-light p-3 pt-5">
+    <nav class="container mb-4" aria-label="Portafolios"><div class="d-flex flex-wrap justify-content-center gap-2"><a href="../" class="btn btn-sm btn-outline-light text-uppercase fw-semibold px-3" style="font-size:.75rem">Inicio</a><a href="../modelado/" class="btn btn-sm btn-outline-secondary text-light text-uppercase fw-semibold px-3" style="font-size:.75rem">Modelado 3D</a><a href="../personajes/" class="btn btn-sm btn-outline-secondary text-light text-uppercase fw-semibold px-3" style="font-size:.75rem">Diseño de personaje</a><a href="../vfx/" class="btn btn-sm btn-outline-secondary text-light text-uppercase fw-semibold px-3" style="font-size:.75rem">Simulación y VFX</a><a href="../edicion/" class="btn btn-sm btn-light text-dark text-uppercase fw-semibold px-3" style="font-size:.75rem" aria-current="page">Edición de video</a></div></nav>
+
+
+    <header class="container text-center mb-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-11 border-bottom border-secondary pb-4">
+                <span class="text-secondary text-uppercase tracking-wider small fw-semibold d-block mb-1">PORTAFOLIO - EDICIÓN DE VIDEO</span>
+                <h1 class="display-3 fw-bold text-uppercase tracking-wide mb-3" style="color: #ffffff;">DANIEL JAUREGUI</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-11">
+
+                <!-- SECCIÓN: VIDEOS CON LAS MEJORES MÉTRICAS -->
+                <div class="category-wrapper" style="border-left-color: var(--cat-metrics) !important;">
+                    <div class="row mb-3">
+                        <div class="col-12 ps-2">
+                            <h2 class="category-title text-uppercase m-0" style="color: var(--cat-metrics);">
+                                <i class="bi bi-star-fill me-2"></i>Videos con las mejores métricas
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-4">
+                        <!-- Top 1 -->
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/game-favorito.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-metrics position-absolute bottom-0 start-0"><i class="bi bi-star-fill"></i> TOP 1</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">¿Cuál es tu videojuego favorito?</h3>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 519.7K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 68.9K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 6.5K</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7265039706105072902" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <!-- Top 2 -->
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/diezmil-votos.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-metrics position-absolute bottom-0 start-0"><i class="bi bi-star-fill"></i> TOP 2</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Más de 10,000 votaron</h3>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 413.4K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 65.1K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 7.3K</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7266153066880191749" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <!-- Top 3 -->
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/arma-iconica.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-metrics position-absolute bottom-0 start-0"><i class="bi bi-star-fill"></i> TOP 3</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">¿Cuál es el arma más icónica de los videojuegos?</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Halo M6D</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 269K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 48.4K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 6.6K</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7261705288275725574" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <!-- Top 4 -->
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/mochila-legendaria.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-metrics position-absolute bottom-0 start-0"><i class="bi bi-star-fill"></i> TOP 4</span>
+                            </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Mochila Legendaria Halo</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Yadatex</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 100.7K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 6.1K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 1.4K</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7602751958671265044" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- SECCIÓN: MIS VIDEOS MEJOR EDITADOS -->
+                <div class="category-wrapper" style="border-left-color: var(--cat-tech) !important;">
+                    <div class="row mb-3">
+                        <div class="col-12 ps-2">
+                            <h2 class="category-title text-uppercase m-0" style="color: var(--cat-tech);">
+                                <i class="bi bi-film me-2"></i>Mis videos mejor editados
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-4">
+                        <!-- Top 1 Edición -->
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/niveles-halo3.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-tech position-absolute bottom-0 start-0"><i class="bi bi-film"></i> TOP 1</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">El diseño de niveles de Halo 3</h3>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 4.6K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 789</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 140</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7597982436563193109" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <!-- Top 2 Edición -->
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/armamento-ma40.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-tech position-absolute bottom-0 start-0"><i class="bi bi-film"></i> TOP 2</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Analizando armamento de videojuegos</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Halo: MA40 (Versión Extendida)</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 7.2K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 1.2K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 300</span>
+                                </div>
+                                <div class="d-flex gap-2 mt-auto">
+                                    <a href="https://drive.google.com/file/d/1vE7LOonJuOObFQ-dKaF-z5FPaMoTrjKm/view?usp=sharing" target="_blank" class="btn btn-sm btn-light btn-action-master w-50 text-uppercase py-2"><i class="bi bi-play-btn-fill me-2"></i>Ver</a>
+                                    <a href="https://www.tiktok.com/@reach_343/video/7627090054292262164" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-50 text-uppercase py-2"><i class="bi bi-tiktok"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Top 3 Edición -->
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/mecanicas-juego.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-tech position-absolute bottom-0 start-0"><i class="bi bi-film"></i> TOP 3</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Diseñando mecánicas de mi juego de Halo</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Inventario</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 23.7K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 4.1K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 700</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7614236896688114964" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <!-- Top 4 Edición -->
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/desarrollando-juego.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-tech position-absolute bottom-0 start-0"><i class="bi bi-film"></i> TOP 4</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">¡Estoy desarrollando un juego de Halo!</h3>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 98.3K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 17.6K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 3.6K</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7331067339615554821" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- CATEGORÍA: VIDEOS DE PROMOCIÓN DE PRODUCTO -->
+                <div class="category-wrapper" style="border-left-color: var(--cat-promo) !important;">
+                    <div class="row mb-3">
+                        <div class="col-12 ps-2">
+                            <h2 class="category-title text-uppercase m-0" style="color: var(--cat-promo);">
+                                <i class="bi bi-tag-fill me-2"></i>Videos de Promoción de Producto
+                            </h2>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-4">
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/mochila-legendaria.jpg" alt="Mochila" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Mochila Legendaria Halo</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Yadatex</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 100.7K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 6.1K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 1.4K</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7602751958671265044" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/mochila-batman.jpg.png" alt="Mochila" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Mochila Batman Classic</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Yadatex</span>
+                                <div class="my-2 mb-3">
+                                    <span class="badge border border-secondary text-uppercase p-2 w-100 text-wrap text-start text-secondary" style="font-size:0.65rem; line-height: 1.3;"><i class="bi bi-clock-history me-1"></i>Pendiente de subir a la espera de restock</span>
+                                </div>
+                                <a href="https://drive.google.com/file/d/1yOvNS_5IASmmTU30k5EOn_Ikfx2V7fCC/view?usp=sharing" target="_blank" class="btn btn-sm btn-light btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-play-btn-fill me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/mochila-combat.jpg" alt="Mochila" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Mochila Combat 117 Halo</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Yadatex</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 27.2K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 1.2K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 330</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7609057845501365525" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/mochila-zoro.jpg.png" alt="Mochila" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Mochila Zoro Premium One Piece</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Yadatex</span>
+                                <div class="my-2 mb-3">
+                                    <span class="badge border border-secondary text-uppercase p-2 w-100 text-wrap text-start text-secondary" style="font-size:0.65rem; line-height: 1.3;"><i class="bi bi-clock-history me-1"></i>Pendiente de subir a la espera de restock</span>
+                                </div>
+                                <a href="https://drive.google.com/file/d/1J0rKsrKwqFjSC1HAXM4cyme88xzVg9hS/view?usp=drive_link" target="_blank" class="btn btn-sm btn-light btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-play-btn-fill me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- CATEGORÍA: ANÁLISIS Y TUTORIALES -->
+                <div class="category-wrapper" style="border-left-color: var(--cat-analysis) !important;">
+                    <div class="row mb-3">
+                        <div class="col-12 ps-2">
+                            <h2 class="category-title text-uppercase m-0" style="color: var(--cat-analysis);">
+                                <i class="bi bi-search-heart me-2"></i>Análisis y Tutoriales
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-4">
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/niveles-halo3.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-tech position-absolute bottom-0 start-0"><i class="bi bi-film"></i> TOP 1</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">El diseño de niveles de Halo 3</h3>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 4.6K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 789</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 140</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7597982436563193109" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/disenos-markv.jpg" alt="Miniatura" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Calificando diseños</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Halo: Mark V</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 4.6K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 789</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 140</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7599085678181256469" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/tiktok-shop.jpg" alt="Miniatura" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">¿Cómo hacer videos para TikTok Shop?</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Tutorial</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 2.9K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 165</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 40</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7604216964415786261" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/mecanicas-juego.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-tech position-absolute bottom-0 start-0"><i class="bi bi-film"></i> TOP 3</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Diseñando mecánicas de mi juego de Halo</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Inventario</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 23.7K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 4.1K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 700</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7614236896688114964" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/armamento-ma40.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-tech position-absolute bottom-0 start-0"><i class="bi bi-film"></i> TOP 2</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Analizando armamento de videojuegos</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Halo: MA40</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 7.2K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 1.2K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 300</span>
+                                </div>
+                                <div class="d-flex gap-2 mt-auto">
+                                    <a href="https://drive.google.com/file/d/1vE7LOonJuOObFQ-dKaF-z5FPaMoTrjKm/view?usp=sharing" target="_blank" class="btn btn-sm btn-light btn-action-master w-50 text-uppercase py-2"><i class="bi bi-play-btn-fill me-2"></i>Ver</a>
+                                    <a href="https://www.tiktok.com/@reach_343/video/7627090054292262164" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-50 text-uppercase py-2"><i class="bi bi-tiktok"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/tienda-infinite.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-tech position-absolute bottom-0 start-0"><i class="bi bi-film"></i> TOP 5</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Mejorando la tienda de Halo Infinite</h3>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 72.6K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 1.2K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 800</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7242021998560333061" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- CATEGORÍA: CINE Y ANIMACIÓN -->
+                <div class="category-wrapper" style="border-left-color: var(--cat-film) !important;">
+                    <div class="row mb-3">
+                        <div class="col-12 ps-2">
+                            <h2 class="category-title text-uppercase m-0" style="color: var(--cat-film);">
+                                <i class="bi bi-camera-reels-fill me-2"></i>Cine y Animación
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-4">
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/arma-iconica.jpg" alt="Miniatura" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">¿Cuál es el arma más icónica de los videojuegos?</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Halo M6D</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 269K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 48.4K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 6.6K</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7261705288275725574" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/making-d1n.jpg" alt="Miniatura" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Making Off</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">D1N: Halo MA40</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 1.8K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 288</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 30</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7621887438042025236" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/making-despidete.jpg" alt="Miniatura" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Making Off Despídete Bien</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Los Mesoneros: Lyrics Video</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 7.8K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 818</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 40</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7489161446740249861" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/primera-animacion.jpg" alt="Miniatura" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Mi primera animación</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">"Golem"</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 1.4K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 90</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 10</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7489940379731496198" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/making-xbox360.jpg" alt="Miniatura" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Making Off Xbox360</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">3D Modeling</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 48.6K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 5.9K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 850</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7280254896513830149" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- CATEGORÍA: STORYTELLING -->
+                <div class="category-wrapper" style="border-left-color: var(--cat-story) !important;">
+                    <div class="row mb-3">
+                        <div class="col-12 ps-2">
+                            <h2 class="category-title text-uppercase m-0" style="color: var(--cat-story);">
+                                <i class="bi bi-book-half me-2"></i>Storytelling
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-4">
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/desarrollando-juego.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-tech position-absolute bottom-0 start-0"><i class="bi bi-film"></i> TOP 4</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">¡Estoy desarrollando un juego de Halo!</h3>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 98.3K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 17.6K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 3.6K</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7331067339615554821" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/whatif-infinite.jpg" alt="Miniatura" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">What If?</h3>
+                                <span class="video-title-secondary text-uppercase d-block mb-2">Halo Infinite</span>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 97.2K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 14.3K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 2.3K</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7334050693365484806" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/diezmil-votos.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-metrics position-absolute bottom-0 start-0"><i class="bi bi-star-fill"></i> TOP 2</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">Más de 10,000 votaron</h3>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 413.4K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 65.1K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 7.3K</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7266153066880191749" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/game-favorito.jpg" alt="Miniatura" class="video-thumbnail">
+                                    <span class="highlight-tag tag-metrics position-absolute bottom-0 start-0"><i class="bi bi-star-fill"></i> TOP 1</span>
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">¿Cuál es tu videojuego favorito?</h3>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 519.7K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 68.9K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 6.5K</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7265039706105072902" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="portfolio-card h-100 d-flex flex-column p-3">
+                                <div class="thumbnail-container mb-2">
+                                    <img src="img/quiero-animador.jpg" alt="Miniatura" class="video-thumbnail">
+                                </div>
+                                <h3 class="video-title-primary text-uppercase m-0 mb-2">¡Quiero ser animador!</h3>
+                                <div class="metric-group mb-3">
+                                    <span class="metric-btn btn-views"><i class="bi bi-eye"></i> 57.3K</span>
+                                    <span class="metric-btn btn-likes"><i class="bi bi-heart"></i> 9.5K</span>
+                                    <span class="metric-btn btn-favs"><i class="bi bi-bookmark-heart"></i> 1K</span>
+                                </div>
+                                <a href="https://www.tiktok.com/@reach_343/video/7269852838048681221" target="_blank" class="btn btn-sm btn-outline-secondary btn-action-master w-100 mt-auto text-uppercase py-2"><i class="bi bi-tiktok me-2"></i>Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="container text-center py-4 border-top border-secondary">
+        <div class="row justify-content-center mb-3">
+            <div class="col-12 d-flex flex-wrap justify-content-center gap-3">
+                <a href="https://www.artstation.com/daniel3436" target="_blank" class="btn btn-outline-secondary text-uppercase fw-semibold tracking-wider px-4 py-2" style="font-size: 0.85rem;">ArtStation</a>
+                <a href="https://www.tiktok.com/@reach_343" target="_blank" class="btn btn-outline-secondary text-uppercase fw-semibold tracking-wider px-4 py-2" style="font-size: 0.85rem;">TikTok</a>
+                <a href="https://drive.google.com/uc?export=download&id=1FCqv2ly5UFlFghwkSrNQEAzZUncCJSUa" target="_blank" class="btn btn-secondary text-dark text-uppercase fw-bold tracking-wider px-4 py-2" style="font-size: 0.85rem;">Descargar CV</a>
+            </div>
+        </div>
+        <p class="mb-0 text-muted small">&copy; 2026 Daniel Jauregui. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
