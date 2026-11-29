@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelado 3D - Daniel Jauregui</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root { --c: #ffb703; }
+        body { font-family: 'Roboto', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, .fw-bold { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+        .tracking-wide { letter-spacing: 3px; }
+        .category-title { position: relative; font-size: 1.1rem; letter-spacing: 2px; color: var(--c); }
+        .cat-line { border-left: 3px solid var(--c); }
+        .project { cursor: pointer; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+        .project:hover, .project:focus-visible { transform: translateY(-3px); border-color: rgba(255,255,255,.35) !important; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+        .project:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+        .project .ratio { border-radius: 1rem; }
+        .project img { object-fit: cover; border-radius: 1rem; }
+        .project .card-title { color: var(--c); }
+        .count { font-size: .75rem; }
+        .modal-content { background: #1c1f23; }
+        .gal img { width: 100%; height: auto; border-radius: .5rem; display: block; }
+        .proc summary { cursor: pointer; color: var(--c); font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: 1px; }
+        .proc h4 { font-size: .8rem; letter-spacing: 2px; color: #adb5bd; }
+        .proc .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75rem; }
+        .proc .grid img { width: 100%; height: auto; border-radius: .5rem; }
+        @media (prefers-reduced-motion: reduce) { .project { transition: none; } .project:hover { transform: none; } }
+    </style>
+</head>
+<body class="bg-dark text-light p-3 pt-5">
+
+    <nav class="container mb-4" aria-label="Portafolios"><div class="d-flex flex-wrap justify-content-center gap-2"><a href="../" class="btn btn-sm btn-outline-light text-uppercase fw-semibold px-3" style="font-size:.75rem">Inicio</a><a href="../modelado/" class="btn btn-sm btn-light text-dark text-uppercase fw-semibold px-3" style="font-size:.75rem" aria-current="page">Modelado 3D</a><a href="../personajes/" class="btn btn-sm btn-outline-secondary text-light text-uppercase fw-semibold px-3" style="font-size:.75rem">Diseño de personaje</a><a href="../vfx/" class="btn btn-sm btn-outline-secondary text-light text-uppercase fw-semibold px-3" style="font-size:.75rem">Simulación y VFX</a><a href="../edicion/" class="btn btn-sm btn-outline-secondary text-light text-uppercase fw-semibold px-3" style="font-size:.75rem">Edición de video</a></div></nav>
+
+    <header class="container text-center mb-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-11 border-bottom border-secondary pb-4">
+                <span class="text-secondary text-uppercase small fw-semibold d-block mb-1">PORTAFOLIO - MODELADO 3D</span>
+                <h1 class="display-3 fw-bold text-uppercase tracking-wide mb-3" style="color: var(--c);">DANIEL JAUREGUI</h1>
+                <p class="text-white-50 mx-auto mb-0 lh-base" style="font-size: 0.95rem; max-width: 70ch;">Modelado, materiales y render de personajes, vehículos y productos en Blender. Cada proyecto incluye renders finales, vista en gris y wireframes.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-11">
+
+                <div class="row mb-3"><div class="col-12 cat-line ps-3 ms-2 ms-md-0"><h2 class="category-title text-uppercase m-0">Personajes</h2></div></div>
+                <div class="row g-4 justify-content-start mb-5">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-jefe-maestro-zeta-halo" aria-label="Ver Jefe Maestro · Zeta Halo">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/jefe-maestro-zeta-halo-thumb.jpg" alt="Jefe Maestro · Zeta Halo" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Jefe Maestro · Zeta Halo</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Modelos modulares del Jefe Maestro para ser personajes jugables en Zeta Halo, con opciones de armadura y colores.</p>
+                                <span class="count text-secondary fw-semibold">Blender · 7 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-elites-zeta-halo" aria-label="Ver Elites · Zeta Halo">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/elites-zeta-halo-thumb.jpg" alt="Elites · Zeta Halo" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Elites · Zeta Halo</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Elites modulares para ser personajes jugables y enemigos en Zeta Halo, con opciones de personalización.</p>
+                                <span class="count text-secondary fw-semibold">Blender · 9 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-ph5-y-phillip" aria-label="Ver PH5 y Phillip">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/ph5-y-phillip-thumb.jpg" alt="PH5 y Phillip" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">PH5 y Phillip</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">PH5 es un robot ágil y versátil; su piloto, Phillip, es un pequeño conejo gris lleno de personalidad.</p>
+                                <span class="count text-secondary fw-semibold">Blender · 7 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-golems" aria-label="Ver Golems">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/golems-thumb.jpg" alt="Golems" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Golems</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Personajes para el mundo medieval de GOLEM: el Kaiju, Golem Mrk, los guardias y el mini golem. Diseño, modelado, texturizado y rigging.</p>
+                                <span class="count text-secondary fw-semibold">Blender · 12 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-los-mesoneros" aria-label="Ver Los Mesoneros">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/los-mesoneros-thumb.jpg" alt="Los Mesoneros" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Los Mesoneros</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Modelos modulares de los integrantes de Los Mesoneros, con opciones de ropa, cabello y rigging.</p>
+                                <span class="count text-secondary fw-semibold">Blender · 7 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3"><div class="col-12 cat-line ps-3 ms-2 ms-md-0"><h2 class="category-title text-uppercase m-0">Vehículos y productos</h2></div></div>
+                <div class="row g-4 justify-content-start mb-5">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-cfb-1970" aria-label="Ver CFB: 1970">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/cfb-1970-thumb.jpg" alt="CFB: 1970" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">CFB: 1970</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Una Ford Bronco clásica modelada desde cero para un proyecto de animación, con estilo animado y low poly.</p>
+                                <span class="count text-secondary fw-semibold">Blender · 7 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-xbox-series-x-s" aria-label="Ver Xbox Series X|S">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/xbox-series-x-s-thumb.jpg" alt="Xbox Series X|S" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Xbox Series X|S</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Recreaciones detalladas de las Xbox Series X y S, optimizadas para animación y visualización.</p>
+                                <span class="count text-secondary fw-semibold">Blender · 8 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-yadatex-halo-infinite" aria-label="Ver Yadatex · Halo Infinite">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/yadatex-halo-infinite-thumb.jpg" alt="Yadatex · Halo Infinite" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Yadatex · Halo Infinite</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Mochilas y estuche de la línea oficial de Yadatex de Halo Infinite, modelados para su publicidad.</p>
+                                <span class="count text-secondary fw-semibold">Blender · 9 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-perfume" aria-label="Ver Perfume">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/perfume-thumb.jpg" alt="Perfume" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Perfume</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Render de producto de un frasco de perfume.</p>
+                                <span class="count text-secondary fw-semibold">Blender · 3 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3"><div class="col-12 cat-line ps-3 ms-2 ms-md-0"><h2 class="category-title text-uppercase m-0">Entornos y escultura</h2></div></div>
+                <div class="row g-4 justify-content-start mb-5">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-entornos-naturales" aria-label="Ver Entornos naturales">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/entornos-naturales-thumb.jpg" alt="Entornos naturales" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Entornos naturales</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Terrenos y paisajes de la asignatura de Diseño de Entornos Virtuales.</p>
+                                <span class="count text-secondary fw-semibold">Blender · 11 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-escultura-digital" aria-label="Ver Escultura digital">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/escultura-digital-thumb.jpg" alt="Escultura digital" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Escultura digital</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Ejercicio de escultura: el busto y una prueba de cada pincel (crease, draw, grab, layer y smooth).</p>
+                                <span class="count text-secondary fw-semibold">Blender · 6 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-ambar" aria-label="Ver Ámbar">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/ambar-thumb.jpg" alt="Ámbar" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Ámbar</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Gata en escultura digital.</p>
+                                <span class="count text-secondary fw-semibold">Blender · 1 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="container text-center py-4 border-top border-secondary">
+        <div class="row justify-content-center mb-3">
+            <div class="col-12 d-flex flex-wrap justify-content-center gap-3">
+                <a href="https://www.artstation.com/daniel3436" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light text-uppercase fw-semibold px-3" style="font-size: 0.75rem;">ArtStation</a>
+                <a href="https://www.tiktok.com/@reach_343" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light text-uppercase fw-semibold px-3" style="font-size: 0.75rem;">TikTok</a>
+                <a href="https://drive.google.com/uc?export=download&id=1FCqv2ly5UFlFghwkSrNQEAzZUncCJSUa" target="_blank" rel="noopener" class="btn btn-sm btn-light text-dark text-uppercase fw-bold px-3" style="font-size: 0.75rem;">Descargar CV</a>
+            </div>
+        </div>
+        <p class="mb-0 text-muted small">&copy; 2026 Daniel Jauregui. Todos los derechos reservados.</p>
+    </footer>
+
+    <div class="modal fade" id="m-jefe-maestro-zeta-halo" tabindex="-1" aria-labelledby="m-jefe-maestro-zeta-halo-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-jefe-maestro-zeta-halo-t" style="color: var(--c);">Jefe Maestro · Zeta Halo</h2><p class="small text-white-50 m-0">Modelos modulares del Jefe Maestro para ser personajes jugables en Zeta Halo, con opciones de armadura y colores.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/jefe-maestro-zeta-halo-01.jpg" alt="Jefe Maestro · Zeta Halo, imagen 1" loading="lazy">
+<img src="img/jefe-maestro-zeta-halo-02.jpg" alt="Jefe Maestro · Zeta Halo, imagen 2" loading="lazy">
+<img src="img/jefe-maestro-zeta-halo-03.jpg" alt="Jefe Maestro · Zeta Halo, imagen 3" loading="lazy">
+<img src="img/jefe-maestro-zeta-halo-04.jpg" alt="Jefe Maestro · Zeta Halo, imagen 4" loading="lazy">
+<img src="img/jefe-maestro-zeta-halo-05.jpg" alt="Jefe Maestro · Zeta Halo, imagen 5" loading="lazy">
+<img src="img/jefe-maestro-zeta-halo-06.jpg" alt="Jefe Maestro · Zeta Halo, imagen 6" loading="lazy">
+<img src="img/jefe-maestro-zeta-halo-07.jpg" alt="Jefe Maestro · Zeta Halo, imagen 7" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-elites-zeta-halo" tabindex="-1" aria-labelledby="m-elites-zeta-halo-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-elites-zeta-halo-t" style="color: var(--c);">Elites · Zeta Halo</h2><p class="small text-white-50 m-0">Elites modulares para ser personajes jugables y enemigos en Zeta Halo, con opciones de personalización.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/elites-zeta-halo-01.jpg" alt="Elites · Zeta Halo, imagen 1" loading="lazy">
+<img src="img/elites-zeta-halo-02.jpg" alt="Elites · Zeta Halo, imagen 2" loading="lazy">
+<img src="img/elites-zeta-halo-03.jpg" alt="Elites · Zeta Halo, imagen 3" loading="lazy">
+<img src="img/elites-zeta-halo-04.jpg" alt="Elites · Zeta Halo, imagen 4" loading="lazy">
+<img src="img/elites-zeta-halo-05.jpg" alt="Elites · Zeta Halo, imagen 5" loading="lazy">
+<img src="img/elites-zeta-halo-06.jpg" alt="Elites · Zeta Halo, imagen 6" loading="lazy">
+<img src="img/elites-zeta-halo-07.jpg" alt="Elites · Zeta Halo, imagen 7" loading="lazy">
+<img src="img/elites-zeta-halo-08.jpg" alt="Elites · Zeta Halo, imagen 8" loading="lazy">
+<img src="img/elites-zeta-halo-09.jpg" alt="Elites · Zeta Halo, imagen 9" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-ph5-y-phillip" tabindex="-1" aria-labelledby="m-ph5-y-phillip-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-ph5-y-phillip-t" style="color: var(--c);">PH5 y Phillip</h2><p class="small text-white-50 m-0">PH5 es un robot ágil y versátil; su piloto, Phillip, es un pequeño conejo gris lleno de personalidad.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/ph5-y-phillip-01.jpg" alt="PH5 y Phillip, imagen 1" loading="lazy">
+<img src="img/ph5-y-phillip-02.jpg" alt="PH5 y Phillip, imagen 2" loading="lazy">
+<img src="img/ph5-y-phillip-03.jpg" alt="PH5 y Phillip, imagen 3" loading="lazy">
+<img src="img/ph5-y-phillip-04.jpg" alt="PH5 y Phillip, imagen 4" loading="lazy">
+<img src="img/ph5-y-phillip-05.jpg" alt="PH5 y Phillip, imagen 5" loading="lazy">
+<img src="img/ph5-y-phillip-06.jpg" alt="PH5 y Phillip, imagen 6" loading="lazy">
+<img src="img/ph5-y-phillip-07.jpg" alt="PH5 y Phillip, imagen 7" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-golems" tabindex="-1" aria-labelledby="m-golems-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-golems-t" style="color: var(--c);">Golems</h2><p class="small text-white-50 m-0">Personajes para el mundo medieval de GOLEM: el Kaiju, Golem Mrk, los guardias y el mini golem. Diseño, modelado, texturizado y rigging.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/golems-01.jpg" alt="Golems, imagen 1" loading="lazy">
+<img src="img/golems-02.jpg" alt="Golems, imagen 2" loading="lazy">
+<img src="img/golems-03.jpg" alt="Golems, imagen 3" loading="lazy">
+<img src="img/golems-04.jpg" alt="Golems, imagen 4" loading="lazy">
+<img src="img/golems-05.jpg" alt="Golems, imagen 5" loading="lazy">
+<img src="img/golems-06.jpg" alt="Golems, imagen 6" loading="lazy">
+<img src="img/golems-07.jpg" alt="Golems, imagen 7" loading="lazy">
+<img src="img/golems-08.jpg" alt="Golems, imagen 8" loading="lazy">
+<img src="img/golems-09.jpg" alt="Golems, imagen 9" loading="lazy">
+<img src="img/golems-10.jpg" alt="Golems, imagen 10" loading="lazy">
+<img src="img/golems-11.jpg" alt="Golems, imagen 11" loading="lazy">
+<img src="img/golems-12.jpg" alt="Golems, imagen 12" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-los-mesoneros" tabindex="-1" aria-labelledby="m-los-mesoneros-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-los-mesoneros-t" style="color: var(--c);">Los Mesoneros</h2><p class="small text-white-50 m-0">Modelos modulares de los integrantes de Los Mesoneros, con opciones de ropa, cabello y rigging.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/los-mesoneros-01.jpg" alt="Los Mesoneros, imagen 1" loading="lazy">
+<img src="img/los-mesoneros-02.jpg" alt="Los Mesoneros, imagen 2" loading="lazy">
+<img src="img/los-mesoneros-03.jpg" alt="Los Mesoneros, imagen 3" loading="lazy">
+<img src="img/los-mesoneros-04.jpg" alt="Los Mesoneros, imagen 4" loading="lazy">
+<img src="img/los-mesoneros-05.jpg" alt="Los Mesoneros, imagen 5" loading="lazy">
+<img src="img/los-mesoneros-06.jpg" alt="Los Mesoneros, imagen 6" loading="lazy">
+<img src="img/los-mesoneros-07.jpg" alt="Los Mesoneros, imagen 7" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-cfb-1970" tabindex="-1" aria-labelledby="m-cfb-1970-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-cfb-1970-t" style="color: var(--c);">CFB: 1970</h2><p class="small text-white-50 m-0">Una Ford Bronco clásica modelada desde cero para un proyecto de animación, con estilo animado y low poly.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/cfb-1970-01.jpg" alt="CFB: 1970, imagen 1" loading="lazy">
+<img src="img/cfb-1970-02.jpg" alt="CFB: 1970, imagen 2" loading="lazy">
+<img src="img/cfb-1970-03.jpg" alt="CFB: 1970, imagen 3" loading="lazy">
+<img src="img/cfb-1970-04.jpg" alt="CFB: 1970, imagen 4" loading="lazy">
+<img src="img/cfb-1970-05.jpg" alt="CFB: 1970, imagen 5" loading="lazy">
+<img src="img/cfb-1970-06.jpg" alt="CFB: 1970, imagen 6" loading="lazy">
+<img src="img/cfb-1970-07.jpg" alt="CFB: 1970, imagen 7" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-xbox-series-x-s" tabindex="-1" aria-labelledby="m-xbox-series-x-s-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-xbox-series-x-s-t" style="color: var(--c);">Xbox Series X|S</h2><p class="small text-white-50 m-0">Recreaciones detalladas de las Xbox Series X y S, optimizadas para animación y visualización.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/xbox-series-x-s-01.jpg" alt="Xbox Series X|S, imagen 1" loading="lazy">
+<img src="img/xbox-series-x-s-02.jpg" alt="Xbox Series X|S, imagen 2" loading="lazy">
+<img src="img/xbox-series-x-s-03.jpg" alt="Xbox Series X|S, imagen 3" loading="lazy">
+<img src="img/xbox-series-x-s-04.jpg" alt="Xbox Series X|S, imagen 4" loading="lazy">
+<img src="img/xbox-series-x-s-05.jpg" alt="Xbox Series X|S, imagen 5" loading="lazy">
+<img src="img/xbox-series-x-s-06.jpg" alt="Xbox Series X|S, imagen 6" loading="lazy">
+<img src="img/xbox-series-x-s-07.jpg" alt="Xbox Series X|S, imagen 7" loading="lazy">
+<img src="img/xbox-series-x-s-08.jpg" alt="Xbox Series X|S, imagen 8" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-yadatex-halo-infinite" tabindex="-1" aria-labelledby="m-yadatex-halo-infinite-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-yadatex-halo-infinite-t" style="color: var(--c);">Yadatex · Halo Infinite</h2><p class="small text-white-50 m-0">Mochilas y estuche de la línea oficial de Yadatex de Halo Infinite, modelados para su publicidad.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/yadatex-halo-infinite-01.jpg" alt="Yadatex · Halo Infinite, imagen 1" loading="lazy">
+<img src="img/yadatex-halo-infinite-02.jpg" alt="Yadatex · Halo Infinite, imagen 2" loading="lazy">
+<img src="img/yadatex-halo-infinite-03.jpg" alt="Yadatex · Halo Infinite, imagen 3" loading="lazy">
+<img src="img/yadatex-halo-infinite-04.jpg" alt="Yadatex · Halo Infinite, imagen 4" loading="lazy">
+<img src="img/yadatex-halo-infinite-05.jpg" alt="Yadatex · Halo Infinite, imagen 5" loading="lazy">
+<img src="img/yadatex-halo-infinite-06.jpg" alt="Yadatex · Halo Infinite, imagen 6" loading="lazy">
+<img src="img/yadatex-halo-infinite-07.jpg" alt="Yadatex · Halo Infinite, imagen 7" loading="lazy">
+<img src="img/yadatex-halo-infinite-08.jpg" alt="Yadatex · Halo Infinite, imagen 8" loading="lazy">
+<img src="img/yadatex-halo-infinite-09.jpg" alt="Yadatex · Halo Infinite, imagen 9" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-perfume" tabindex="-1" aria-labelledby="m-perfume-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-perfume-t" style="color: var(--c);">Perfume</h2><p class="small text-white-50 m-0">Render de producto de un frasco de perfume.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/perfume-01.jpg" alt="Perfume, imagen 1" loading="lazy">
+<img src="img/perfume-02.jpg" alt="Perfume, imagen 2" loading="lazy">
+<img src="img/perfume-03.jpg" alt="Perfume, imagen 3" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-entornos-naturales" tabindex="-1" aria-labelledby="m-entornos-naturales-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-entornos-naturales-t" style="color: var(--c);">Entornos naturales</h2><p class="small text-white-50 m-0">Terrenos y paisajes de la asignatura de Diseño de Entornos Virtuales.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/entornos-naturales-01.jpg" alt="Entornos naturales, imagen 1" loading="lazy">
+<img src="img/entornos-naturales-02.jpg" alt="Entornos naturales, imagen 2" loading="lazy">
+<img src="img/entornos-naturales-03.jpg" alt="Entornos naturales, imagen 3" loading="lazy">
+<img src="img/entornos-naturales-04.jpg" alt="Entornos naturales, imagen 4" loading="lazy">
+<img src="img/entornos-naturales-05.jpg" alt="Entornos naturales, imagen 5" loading="lazy">
+<img src="img/entornos-naturales-06.jpg" alt="Entornos naturales, imagen 6" loading="lazy">
+<img src="img/entornos-naturales-07.jpg" alt="Entornos naturales, imagen 7" loading="lazy">
+<img src="img/entornos-naturales-08.jpg" alt="Entornos naturales, imagen 8" loading="lazy">
+<img src="img/entornos-naturales-09.jpg" alt="Entornos naturales, imagen 9" loading="lazy">
+<img src="img/entornos-naturales-10.jpg" alt="Entornos naturales, imagen 10" loading="lazy">
+<img src="img/entornos-naturales-11.jpg" alt="Entornos naturales, imagen 11" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-escultura-digital" tabindex="-1" aria-labelledby="m-escultura-digital-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-escultura-digital-t" style="color: var(--c);">Escultura digital</h2><p class="small text-white-50 m-0">Ejercicio de escultura: el busto y una prueba de cada pincel (crease, draw, grab, layer y smooth).</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/escultura-digital-01.jpg" alt="Escultura digital, imagen 1" loading="lazy">
+<img src="img/escultura-digital-02.jpg" alt="Escultura digital, imagen 2" loading="lazy">
+<img src="img/escultura-digital-03.jpg" alt="Escultura digital, imagen 3" loading="lazy">
+<img src="img/escultura-digital-04.jpg" alt="Escultura digital, imagen 4" loading="lazy">
+<img src="img/escultura-digital-05.jpg" alt="Escultura digital, imagen 5" loading="lazy">
+<img src="img/escultura-digital-06.jpg" alt="Escultura digital, imagen 6" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-ambar" tabindex="-1" aria-labelledby="m-ambar-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-ambar-t" style="color: var(--c);">Ámbar</h2><p class="small text-white-50 m-0">Gata en escultura digital.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/ambar-01.jpg" alt="Ámbar, imagen 1" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('.project').forEach(function (c) {
+            c.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); c.click(); } });
+        });
+    </script>
+</body>
+</html>

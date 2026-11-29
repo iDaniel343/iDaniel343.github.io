@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño de personaje - Daniel Jauregui</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root { --c: #ff007f; }
+        body { font-family: 'Roboto', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4, .fw-bold { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+        .tracking-wide { letter-spacing: 3px; }
+        .category-title { position: relative; font-size: 1.1rem; letter-spacing: 2px; color: var(--c); }
+        .cat-line { border-left: 3px solid var(--c); }
+        .project { cursor: pointer; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+        .project:hover, .project:focus-visible { transform: translateY(-3px); border-color: rgba(255,255,255,.35) !important; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+        .project:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+        .project .ratio { border-radius: 1rem; }
+        .project img { object-fit: cover; border-radius: 1rem; }
+        .project .card-title { color: var(--c); }
+        .count { font-size: .75rem; }
+        .modal-content { background: #1c1f23; }
+        .gal img { width: 100%; height: auto; border-radius: .5rem; display: block; }
+        .proc summary { cursor: pointer; color: var(--c); font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: 1px; }
+        .proc h4 { font-size: .8rem; letter-spacing: 2px; color: #adb5bd; }
+        .proc .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75rem; }
+        .proc .grid img { width: 100%; height: auto; border-radius: .5rem; }
+        @media (prefers-reduced-motion: reduce) { .project { transition: none; } .project:hover { transform: none; } }
+    </style>
+</head>
+<body class="bg-dark text-light p-3 pt-5">
+
+    <nav class="container mb-4" aria-label="Portafolios"><div class="d-flex flex-wrap justify-content-center gap-2"><a href="../" class="btn btn-sm btn-outline-light text-uppercase fw-semibold px-3" style="font-size:.75rem">Inicio</a><a href="../modelado/" class="btn btn-sm btn-outline-secondary text-light text-uppercase fw-semibold px-3" style="font-size:.75rem">Modelado 3D</a><a href="../personajes/" class="btn btn-sm btn-light text-dark text-uppercase fw-semibold px-3" style="font-size:.75rem" aria-current="page">Diseño de personaje</a><a href="../vfx/" class="btn btn-sm btn-outline-secondary text-light text-uppercase fw-semibold px-3" style="font-size:.75rem">Simulación y VFX</a><a href="../edicion/" class="btn btn-sm btn-outline-secondary text-light text-uppercase fw-semibold px-3" style="font-size:.75rem">Edición de video</a></div></nav>
+
+    <header class="container text-center mb-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-11 border-bottom border-secondary pb-4">
+                <span class="text-secondary text-uppercase small fw-semibold d-block mb-1">PORTAFOLIO - DISEÑO DE PERSONAJE</span>
+                <h1 class="display-3 fw-bold text-uppercase tracking-wide mb-3" style="color: var(--c);">DANIEL JAUREGUI</h1>
+                <p class="text-white-50 mx-auto mb-0 lh-base" style="font-size: 0.95rem; max-width: 70ch;">Personajes de la asignatura de Diseño de Personajes, hechos en Krita. Cada uno muestra el diseño final y, en &quot;Ver proceso&quot;, las siluetas, bocetos y pruebas de color que llevaron a él.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xl-11">
+
+                <div class="row mb-3"><div class="col-12 cat-line ps-3 ms-2 ms-md-0"><h2 class="category-title text-uppercase m-0">Personajes</h2></div></div>
+                <div class="row g-4 justify-content-start mb-5">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-kibe" aria-label="Ver Kibé">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/kibe-thumb.jpg" alt="Kibé" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Kibé</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Personaje principal con su sidekick, Kóphos. Escena final en tres versiones de color, turnaround y hoja de expresiones.</p>
+                                <span class="count text-secondary fw-semibold">Krita · 21 imágenes · incluye proceso</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-kophos" aria-label="Ver Kóphos">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/kophos-thumb.jpg" alt="Kóphos" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Kóphos</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">El sidekick de Kibé: un búho que lee.</p>
+                                <span class="count text-secondary fw-semibold">Krita · 5 imágenes · incluye proceso</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-kerectti" aria-label="Ver Kerectti">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/kerectti-thumb.jpg" alt="Kerectti" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Kerectti</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Personaje de temática de Día de Muertos basado en la flor de cempasúchil.</p>
+                                <span class="count text-secondary fw-semibold">Krita · 14 imágenes · incluye proceso</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card bg-secondary bg-opacity-10 border-secondary h-100 text-center project" role="button" tabindex="0" data-bs-toggle="modal" data-bs-target="#m-kopablo" aria-label="Ver Kopablo">
+                            <div class="ratio ratio-16x9 border border-secondary border-opacity-50 overflow-hidden">
+                                <img src="img/kopablo-thumb.jpg" alt="Kopablo" loading="lazy">
+                            </div>
+                            <div class="card-body">
+                                <h3 class="h5 card-title mt-2">Kopablo</h3>
+                                <p class="card-text small text-white-50 px-2 mb-2">Basado en la canción &quot;Pablo&quot; de Danna Paola, reimaginado como un íncubo relacionado con la Luna.</p>
+                                <span class="count text-secondary fw-semibold">Krita · 1 imágenes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="container text-center py-4 border-top border-secondary">
+        <div class="row justify-content-center mb-3">
+            <div class="col-12 d-flex flex-wrap justify-content-center gap-3">
+                <a href="https://www.artstation.com/daniel3436" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light text-uppercase fw-semibold px-3" style="font-size: 0.75rem;">ArtStation</a>
+                <a href="https://www.tiktok.com/@reach_343" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light text-uppercase fw-semibold px-3" style="font-size: 0.75rem;">TikTok</a>
+                <a href="https://drive.google.com/uc?export=download&id=1FCqv2ly5UFlFghwkSrNQEAzZUncCJSUa" target="_blank" rel="noopener" class="btn btn-sm btn-light text-dark text-uppercase fw-bold px-3" style="font-size: 0.75rem;">Descargar CV</a>
+            </div>
+        </div>
+        <p class="mb-0 text-muted small">&copy; 2026 Daniel Jauregui. Todos los derechos reservados.</p>
+    </footer>
+
+    <div class="modal fade" id="m-kibe" tabindex="-1" aria-labelledby="m-kibe-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-kibe-t" style="color: var(--c);">Kibé</h2><p class="small text-white-50 m-0">Personaje principal con su sidekick, Kóphos. Escena final en tres versiones de color, turnaround y hoja de expresiones.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/kibe-01.jpg" alt="Kibé, imagen 1" loading="lazy">
+<img src="img/kibe-02.jpg" alt="Kibé, imagen 2" loading="lazy">
+<img src="img/kibe-03.jpg" alt="Kibé, imagen 3" loading="lazy">
+<img src="img/kibe-04.jpg" alt="Kibé, imagen 4" loading="lazy">
+<img src="img/kibe-05.jpg" alt="Kibé, imagen 5" loading="lazy">
+<img src="img/kibe-06.jpg" alt="Kibé, imagen 6" loading="lazy"></div><details class="proc mt-4"><summary class="text-uppercase">Ver proceso</summary><h4 class="text-uppercase mt-3 mb-2">Bocetos</h4><div class="grid"><img src="img/kibe-p-bocetos-01.jpg" alt="Kibé: Bocetos 1" loading="lazy"><img src="img/kibe-p-bocetos-02.jpg" alt="Kibé: Bocetos 2" loading="lazy"></div><h4 class="text-uppercase mt-3 mb-2">Pruebas de color</h4><div class="grid"><img src="img/kibe-p-pruebas-de-color-01.jpg" alt="Kibé: Pruebas de color 1" loading="lazy"><img src="img/kibe-p-pruebas-de-color-02.jpg" alt="Kibé: Pruebas de color 2" loading="lazy"><img src="img/kibe-p-pruebas-de-color-03.jpg" alt="Kibé: Pruebas de color 3" loading="lazy"><img src="img/kibe-p-pruebas-de-color-04.jpg" alt="Kibé: Pruebas de color 4" loading="lazy"><img src="img/kibe-p-pruebas-de-color-05.jpg" alt="Kibé: Pruebas de color 5" loading="lazy"><img src="img/kibe-p-pruebas-de-color-06.jpg" alt="Kibé: Pruebas de color 6" loading="lazy"><img src="img/kibe-p-pruebas-de-color-07.jpg" alt="Kibé: Pruebas de color 7" loading="lazy"><img src="img/kibe-p-pruebas-de-color-08.jpg" alt="Kibé: Pruebas de color 8" loading="lazy"></div><h4 class="text-uppercase mt-3 mb-2">Versiones</h4><div class="grid"><img src="img/kibe-p-versiones-01.jpg" alt="Kibé: Versiones 1" loading="lazy"><img src="img/kibe-p-versiones-02.jpg" alt="Kibé: Versiones 2" loading="lazy"><img src="img/kibe-p-versiones-03.jpg" alt="Kibé: Versiones 3" loading="lazy"><img src="img/kibe-p-versiones-04.jpg" alt="Kibé: Versiones 4" loading="lazy"><img src="img/kibe-p-versiones-05.jpg" alt="Kibé: Versiones 5" loading="lazy"></div></details></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-kophos" tabindex="-1" aria-labelledby="m-kophos-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-kophos-t" style="color: var(--c);">Kóphos</h2><p class="small text-white-50 m-0">El sidekick de Kibé: un búho que lee.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/kophos-01.jpg" alt="Kóphos, imagen 1" loading="lazy">
+<img src="img/kophos-02.jpg" alt="Kóphos, imagen 2" loading="lazy">
+<img src="img/kophos-03.jpg" alt="Kóphos, imagen 3" loading="lazy"></div><details class="proc mt-4"><summary class="text-uppercase">Ver proceso</summary><h4 class="text-uppercase mt-3 mb-2">Siluetas</h4><div class="grid"><img src="img/kophos-p-siluetas-01.jpg" alt="Kóphos: Siluetas 1" loading="lazy"><img src="img/kophos-p-siluetas-02.jpg" alt="Kóphos: Siluetas 2" loading="lazy"></div></details></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-kerectti" tabindex="-1" aria-labelledby="m-kerectti-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-kerectti-t" style="color: var(--c);">Kerectti</h2><p class="small text-white-50 m-0">Personaje de temática de Día de Muertos basado en la flor de cempasúchil.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/kerectti-01.jpg" alt="Kerectti, imagen 1" loading="lazy">
+<img src="img/kerectti-02.jpg" alt="Kerectti, imagen 2" loading="lazy"></div><details class="proc mt-4"><summary class="text-uppercase">Ver proceso</summary><h4 class="text-uppercase mt-3 mb-2">Siluetas</h4><div class="grid"><img src="img/kerectti-p-siluetas-01.jpg" alt="Kerectti: Siluetas 1" loading="lazy"><img src="img/kerectti-p-siluetas-02.jpg" alt="Kerectti: Siluetas 2" loading="lazy"><img src="img/kerectti-p-siluetas-03.jpg" alt="Kerectti: Siluetas 3" loading="lazy"><img src="img/kerectti-p-siluetas-04.jpg" alt="Kerectti: Siluetas 4" loading="lazy"></div><h4 class="text-uppercase mt-3 mb-2">Bocetos</h4><div class="grid"><img src="img/kerectti-p-bocetos-01.jpg" alt="Kerectti: Bocetos 1" loading="lazy"><img src="img/kerectti-p-bocetos-02.jpg" alt="Kerectti: Bocetos 2" loading="lazy"><img src="img/kerectti-p-bocetos-03.jpg" alt="Kerectti: Bocetos 3" loading="lazy"></div><h4 class="text-uppercase mt-3 mb-2">Pruebas de color</h4><div class="grid"><img src="img/kerectti-p-pruebas-de-color-01.jpg" alt="Kerectti: Pruebas de color 1" loading="lazy"><img src="img/kerectti-p-pruebas-de-color-02.jpg" alt="Kerectti: Pruebas de color 2" loading="lazy"><img src="img/kerectti-p-pruebas-de-color-03.jpg" alt="Kerectti: Pruebas de color 3" loading="lazy"><img src="img/kerectti-p-pruebas-de-color-04.jpg" alt="Kerectti: Pruebas de color 4" loading="lazy"><img src="img/kerectti-p-pruebas-de-color-05.jpg" alt="Kerectti: Pruebas de color 5" loading="lazy"></div></details></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="m-kopablo" tabindex="-1" aria-labelledby="m-kopablo-t" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content border-secondary text-light">
+                <div class="modal-header border-secondary">
+                    <div><h2 class="modal-title h5 m-0" id="m-kopablo-t" style="color: var(--c);">Kopablo</h2><p class="small text-white-50 m-0">Basado en la canción &quot;Pablo&quot; de Danna Paola, reimaginado como un íncubo relacionado con la Luna.</p></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><div class="gal d-grid gap-3"><img src="img/kopablo-01.jpg" alt="Kopablo, imagen 1" loading="lazy"></div></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('.project').forEach(function (c) {
+            c.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); c.click(); } });
+        });
+    </script>
+</body>
+</html>
