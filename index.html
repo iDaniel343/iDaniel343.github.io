@@ -1215,8 +1215,8 @@ function fichaHTML(V){const O=S.sitio;if(O.ficha===false)return '';const nom=int
  <p class="fc-rol">${esc(O.rol||ROL0)}</p>
  <div class="fc-st">${st.map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>
  <p class="fc-sob">${esc(O.sobre||SOB0)}</p></div>
- <div class="fc-pg fc-r"><span class="fc-h">Habilidades</span><div class="fc-g">${sk}</div>
- <div class="fc-tip"><b id="fcTn">Elige una habilidad</b><span id="fcTt">${one?'Cada cuadro te lleva a esa parte de mi portafolio.':'Cada cuadro abre uno de mis portafolios.'}</span></div>
+ <div class="fc-pg fc-r">${O.sinHab?'':`<span class="fc-h">Habilidades</span><div class="fc-g">${sk}</div>
+ <div class="fc-tip"><b id="fcTn">Elige una habilidad</b><span id="fcTt">${one?'Cada cuadro te lleva a esa parte de mi portafolio.':'Cada cuadro abre uno de mis portafolios.'}</span></div>`}
  <span class="fc-h">Software</span><div class="fc-sw">${sw.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${linksHTML()}</div></section>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.fc-sk[data-g]');if(!b)return;const g=+b.dataset.g;setTimeout(()=>{const s=S.secciones[+b.dataset.sx],k=s.grupos.slice(0,g).filter(x=>!x.off&&x.items.some(y=>!y.off)).length,el=document.querySelectorAll('#sxBody .group')[k];if(el)el.scrollIntoView({behavior:'smooth'})},700)},true);
 document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.fc-sk');if(!b)return;const n=$('fcTn'),t=$('fcTt');if(n){n.textContent=b.dataset.nm;t.textContent=b.dataset.tip||''}});
