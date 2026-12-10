@@ -812,7 +812,7 @@ body.introm .sx-exit{display:none}
 .fc-sk:before{content:"";position:absolute;z-index:2;top:0;left:0;border:9px solid var(--ac);border-right-color:transparent;border-bottom-color:transparent}
 .fc-tip{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg);min-height:62px}.fc-tip b{display:block;color:var(--ink)}.fc-tip span{color:var(--mut);font-size:14px}
 .fc-sw{display:flex;flex-wrap:wrap;gap:6px}.fc-sw span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:13px;background:var(--bg)}
-.fc .sx-links{margin-top:4px}
+.fc .sx-links{margin-top:4px}.fc-nf .fc-nm{align-self:flex-start;margin:0;border:0;background:none;padding:0;transform:none;font-size:clamp(28px,3.4vw,42px);line-height:1}.fc-nf .fc-l{justify-content:center}
 @media(max-width:820px){.fc{grid-template-columns:1fr}.fc:before{display:none}.fc-g{grid-template-columns:repeat(3,1fr)}}
 </style>
 <style>#sxExit,.top,.wrap,.dock,#edTag{display:none!important}</style>
@@ -1211,7 +1211,7 @@ function fichaHTML(V){const O=S.sitio;if(O.ficha===false)return '';const nom=int
  if(O.software&&O.software.length)sw.splice(0,sw.length,...O.software);
  const st=one?[[its.length,'proyectos'],[V[0][0].grupos.filter(g=>!g.off&&g.items.some(x=>!x.off)).length,'categorías'],[best&&best.meta||'—','vistas en mi mejor video']]:[[V.length,'portafolios'],[its.length,'proyectos'],[sw.length,'programas']];
  const sk=one?V[0][0].grupos.map((g,gi)=>[g,gi]).filter(([g])=>!g.off&&g.items.some(x=>!x.off)).map(([g,gi])=>{const it=g.items.find(x=>!x.off),m=it&&vis(it)[0],c=colorOf(V[0][1]);return `<button class="fc-sk" data-sx="${V[0][1]}" data-g="${gi}" data-tip="${esc(g.items.filter(x=>!x.off).length+' proyectos · '+g.items.filter(x=>!x.off).slice(0,3).map(x=>x.t).join(', '))}" data-nm="${esc(g.titulo)}" style="--ac:${c}"><span class="fc-im"${m?` style="background-image:url('m/${m.id}.jpg')"`:''}></span><b>${esc(g.titulo)}</b></button>`}).join(''):V.map(([s,i])=>{const [,m]=tileImg(s),c=colorOf(i);return `<button class="fc-sk" data-sx="${i}" data-tip="${esc(s.intro||'')}" data-nm="${esc(s.nombre)}" style="--ac:${c}"><span class="fc-im"${m?` style="background-image:url('m/${m.id}.jpg')"`:''}></span><b>${esc(s.nombre)}</b></button>`}).join('');
- return `<section class="fc" data-ed="titulo"><div class="fc-pg fc-l"><div class="fc-ft">${foto}</div><span class="fc-nm">${esc(nom)}</span>
+ return `<section class="fc${O.sinFoto?' fc-nf':''}" data-ed="titulo"><div class="fc-pg fc-l">${O.sinFoto?'':`<div class="fc-ft">${foto}</div>`}<span class="fc-nm">${esc(nom)}</span>
  <p class="fc-rol">${esc(O.rol||ROL0)}</p>
  <div class="fc-st">${st.map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>
  <p class="fc-sob">${esc(O.sobre||SOB0)}</p></div>
